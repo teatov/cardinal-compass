@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.ModItemIds;
+import xyz.teatov.cardinalcompass.ModItems;
 
 @Mod(CardinalCompass.MOD_ID)
 public class CardinalCompassNeoForge {
@@ -29,7 +30,7 @@ public class CardinalCompassNeoForge {
   }
 
   private void addCreative(BuildCreativeModeTabContentsEvent event) {
-    if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+    if (event.getTabKey() == ModItems.CARDINAL_COMPASS_CREATIVE_TAB) {
       event.accept(CARDINAL_COMPASS);
     }
   }

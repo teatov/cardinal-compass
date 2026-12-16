@@ -12,6 +12,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.client.CardinalCompassAngle;
+import xyz.teatov.cardinalcompass.client.ModItemModelProperties;
 
 @Mod(value = CardinalCompass.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = CardinalCompass.MOD_ID, value = Dist.CLIENT)
@@ -28,7 +29,7 @@ public class CardinalCompassClientNeoForge {
     MapCodec<? extends RangeSelectItemModelProperty>,
     MapCodec<CardinalCompassAngle>
   > POTION_FLASK_DOSAGE = RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES.register(
-    "compass_cardinal",
+    ModItemModelProperties.CARDINAL_MODEL_PROPERTY_NAME,
     () -> CardinalCompassAngle.MAP_CODEC
   );
 
