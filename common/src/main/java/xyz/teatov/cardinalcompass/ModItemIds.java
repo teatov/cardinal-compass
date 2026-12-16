@@ -6,8 +6,9 @@ import net.minecraft.world.item.Item;
 
 public class ModItemIds {
 
+  public static final String CARDINAL_COMPASS_NAME = "cardinal_compass";
   public static final ResourceKey<Item> CARDINAL_COMPASS = create(
-    "cardinal_compass"
+    CARDINAL_COMPASS_NAME
   );
 
   public static ResourceKey<Item> create(String name) {
