@@ -15,13 +15,6 @@
     "main": ["xyz.teatov.CardinalCompass"],
     "client": ["xyz.teatov.client.CardinalCompassClient"]
   },
-  "mixins": [
-    "cardinalcompass.mixins.json",
-    {
-      "config": "cardinalcompass.client.mixins.json",
-      "environment": "client"
-    }
-  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",
