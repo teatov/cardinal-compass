@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" # ", "#.#", " o "],
+  "key": {
+    "#": "minecraft:iron_ingot",
+    ".": "minecraft:redstone",
+    "o": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cardinalcompass:cardinal_compass"
+  }
+}
