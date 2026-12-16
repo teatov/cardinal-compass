@@ -9,6 +9,8 @@ versionProps.each {
 }
 ext.mc = mcVersion
 
+def compatName = versionProps.compat
+
 apply plugin: 'java'
 
 group = mod_group
@@ -19,10 +21,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
 sourceSets.main {
     java.srcDirs = [
         rootProject.file('common/src/main/java'),
+        rootProject.file("common/compat/$compatName/java"),
         rootProject.file("$platformName/src/main/java"),
+        rootProject.file("$platformName/compat/$compatName/java"),
     ]
     resources.srcDirs = [
         rootProject.file('common/src/main/resources'),
+        rootProject.file("common/compat/$compatName/resources"),
         rootProject.file("$platformName/src/main/resources"),
     ]
 }
@@ -47,7 +52,7 @@ def placeholders = [
 
 processResources {
     inputs.properties(placeholders)
-    filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+    filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'META-INF/mods.toml']) {
         expand(placeholders)
     }
 }

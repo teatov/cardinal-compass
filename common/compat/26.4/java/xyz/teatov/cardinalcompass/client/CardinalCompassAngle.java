@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -15,9 +14,7 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
     CardinalCompassAngle::new
   );
 
-  private float rotation;
-  private float turnSpeed;
-  private long lastTick;
+  private final CompassNeedle needle = new CompassNeedle();
 
   @Override
   public float get(
@@ -28,26 +25,14 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
   ) {
     if (owner == null) return 0.0F;
 
-    float targetRotation = Mth.positiveModulo(
-      0.5F - owner.getVisualRotationYInDegrees() / 360.0F,
-      1.0F
-    );
+    float target = CompassNeedle.target(owner.getVisualRotationYInDegrees());
 
     Minecraft client = Minecraft.getInstance();
     if (client.level == null || owner.asLivingEntity() != client.player) {
-      return targetRotation;
+      return target;
     }
 
-    long tick = client.level.getGameTime();
-    if (tick != lastTick) {
-      lastTick = tick;
-      float delta =
-        Mth.positiveModulo(targetRotation - rotation + 0.5F, 1.0F) - 0.5F;
-      turnSpeed = (turnSpeed + delta * 0.1F) * 0.8F;
-      rotation = Mth.positiveModulo(rotation + turnSpeed, 1.0F);
-    }
-
-    return rotation;
+    return needle.wobbleTowards(target, client.level.getGameTime());
   }
 
   public MapCodec<CardinalCompassAngle> type() {

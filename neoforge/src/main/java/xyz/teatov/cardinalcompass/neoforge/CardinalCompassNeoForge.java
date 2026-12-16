@@ -1,6 +1,5 @@
 package xyz.teatov.cardinalcompass.neoforge;
 
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;

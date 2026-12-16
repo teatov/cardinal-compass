@@ -1,4 +1,4 @@
-package xyz.teatov.cardinalcompass.neoforge;
+package xyz.teatov.cardinalcompass.neoforge.client;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.core.registries.ClientRegistries;
@@ -15,7 +15,6 @@ import xyz.teatov.cardinalcompass.client.CardinalCompassAngle;
 import xyz.teatov.cardinalcompass.client.ModItemModelProperties;
 
 @Mod(value = CardinalCompass.MOD_ID, dist = Dist.CLIENT)
-@EventBusSubscriber(modid = CardinalCompass.MOD_ID, value = Dist.CLIENT)
 public class CardinalCompassClientNeoForge {
 
   public static final DeferredRegister<
@@ -28,7 +27,7 @@ public class CardinalCompassClientNeoForge {
   public static final DeferredHolder<
     MapCodec<? extends RangeSelectItemModelProperty>,
     MapCodec<CardinalCompassAngle>
-  > POTION_FLASK_DOSAGE = RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES.register(
+  > CARDINAL_COMPASS_PROPERTY = RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES.register(
     ModItemModelProperties.CARDINAL_MODEL_PROPERTY_NAME,
     () -> CardinalCompassAngle.MAP_CODEC
   );

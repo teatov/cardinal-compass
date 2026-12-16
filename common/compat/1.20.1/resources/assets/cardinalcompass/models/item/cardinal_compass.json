@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cardinalcompass:item/cardinal_compass_16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.0
+      },
+      "model": "cardinalcompass:item/cardinal_compass_16"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.015625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_17"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.046875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_18"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.078125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_19"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.109375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_20"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.140625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_21"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.171875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_22"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.203125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_23"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.234375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_24"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.265625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_25"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.296875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_26"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.328125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_27"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.359375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_28"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.390625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_29"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.421875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_30"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.453125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_31"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.484375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_00"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.515625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_01"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.546875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_02"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.578125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_03"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.609375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_04"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.640625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_05"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.671875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_06"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.703125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_07"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.734375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_08"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.765625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_09"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.796875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_10"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.828125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_11"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.859375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_12"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.890625
+      },
+      "model": "cardinalcompass:item/cardinal_compass_13"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.921875
+      },
+      "model": "cardinalcompass:item/cardinal_compass_14"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.953125
+      },
+      "model": "cardinalcompass:item/cardinal_compass_15"
+    },
+    {
+      "predicate": {
+        "cardinalcompass:compass_cardinal": 0.984375
+      },
+      "model": "cardinalcompass:item/cardinal_compass_16"
+    }
+  ]
+}
