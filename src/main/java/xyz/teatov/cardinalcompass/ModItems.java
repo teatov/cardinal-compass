@@ -1,4 +1,4 @@
-package xyz.teatov;
+package xyz.teatov.cardinalcompass;
 
 import java.util.function.Function;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;

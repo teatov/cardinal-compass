@@ -1,4 +1,4 @@
-package xyz.teatov;
+package xyz.teatov.cardinalcompass;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

@@ -1,4 +1,4 @@
-package xyz.teatov;
+package xyz.teatov.cardinalcompass;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;

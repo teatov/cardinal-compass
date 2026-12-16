@@ -12,8 +12,8 @@
   "icon": "assets/cardinalcompass/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["xyz.teatov.CardinalCompass"],
-    "client": ["xyz.teatov.client.CardinalCompassClient"]
+    "main": ["xyz.teatov.cardinalcompass.CardinalCompass"],
+    "client": ["xyz.teatov.cardinalcompass.client.CardinalCompassClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",

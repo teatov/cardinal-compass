@@ -1,4 +1,4 @@
-package xyz.teatov.client;
+package xyz.teatov.cardinalcompass.client;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;

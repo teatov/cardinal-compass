@@ -1,10 +1,10 @@
-package xyz.teatov.client;
+package xyz.teatov.cardinalcompass.client;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.core.Registry;
-import xyz.teatov.CardinalCompass;
+import xyz.teatov.cardinalcompass.CardinalCompass;
 
 public class ModItemModelProperties {
 
