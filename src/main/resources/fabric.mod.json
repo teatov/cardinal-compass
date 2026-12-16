@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "cardinalcompass",
+  "version": "${version}",
+  "name": "Cardinal Compass",
+  "description": "Adding a compass that actually points to the North.",
+  "authors": ["teatov"],
+  "contact": {
+    "sources": "https://github.com/teatov/cardinalcompass"
+  },
+  "license": "MIT",
+  "icon": "assets/cardinalcompass/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["xyz.teatov.CardinalCompass"],
+    "client": ["xyz.teatov.client.CardinalCompassClient"]
+  },
+  "mixins": [
+    "cardinalcompass.mixins.json",
+    {
+      "config": "cardinalcompass.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
