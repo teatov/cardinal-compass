@@ -19,9 +19,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
 sourceSets.main {
     java.srcDirs = [
         rootProject.file('common/src/main/java'),
-        rootProject.file('common/src/client/java'),
         rootProject.file("$platformName/src/main/java"),
-        rootProject.file("$platformName/src/client/java"),
     ]
     resources.srcDirs = [
         rootProject.file('common/src/main/resources'),
