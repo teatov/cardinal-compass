@@ -1,13 +1,32 @@
 pluginManagement {
-	repositories {
-		maven {
-			name = 'Fabric'
-			url = 'https://maven.fabricmc.net/'
-		}
-		mavenCentral()
-		gradlePluginPortal()
-	}
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 
-// Should match your modid
 rootProject.name = 'cardinalcompass'
+
+file('versions').listFiles().findAll {
+    it.name.endsWith('.properties')
+}.sort {
+    it.name
+}.each {
+    file -> def mc = file.name - '.properties'
+    def props = new Properties()
+    file.withInputStream {
+        props.load(it)
+    }
+    props.getProperty('platforms').split(',')*.trim().each {
+        platform -> def name = "$platform-$mc"
+        include name
+        def dir = new File(rootDir, "targets/$name")
+        dir.mkdirs()
+        project(":$name").projectDir = dir
+        project(":$name").buildFileName = "../../$platform/build.gradle"
+    }
+}

@@ -1,11 +1,9 @@
 package xyz.teatov.cardinalcompass;
 
 import java.util.function.Function;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 public class ModItems {
@@ -16,11 +14,7 @@ public class ModItems {
     new Item.Properties()
   );
 
-  public static void initialize() {
-    CreativeModeTabEvents.modifyOutputEvent(
-      CreativeModeTabs.TOOLS_AND_UTILITIES
-    ).register(creativeTab -> creativeTab.accept(ModItems.CARDINAL_COMPASS));
-  }
+  public static void initialize() {}
 
   public static Item register(
     ResourceKey<Item> itemKey,

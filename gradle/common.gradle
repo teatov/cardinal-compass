@@ -1,0 +1,54 @@
+def (platformName, mcVersion) = project.name.split('-', 2) as List
+
+def versionProps = new Properties()
+rootProject.file("versions/${mcVersion}.properties").withInputStream {
+    versionProps.load(it)
+}
+versionProps.each {
+    key, value -> ext.set(key, value)
+}
+ext.mc = mcVersion
+
+apply plugin: 'java'
+
+group = mod_group
+version = mod_version
+base.archivesName = "$mod_id-$platformName-$mcVersion"
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+
+sourceSets.main {
+    java.srcDirs = [
+        rootProject.file('common/src/main/java'),
+        rootProject.file('common/src/client/java'),
+        rootProject.file("$platformName/src/main/java"),
+        rootProject.file("$platformName/src/client/java"),
+    ]
+    resources.srcDirs = [
+        rootProject.file('common/src/main/resources'),
+        rootProject.file("$platformName/src/main/resources"),
+    ]
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def placeholders = [
+    mod_version: mod_version,
+    mod_id: mod_id,
+    mod_name: mod_name,
+    mod_license: mod_license,
+    mod_author: mod_author,
+    mod_description: mod_description,
+    mod_url: mod_url,
+    mc_version: mcVersion,
+    java_version: versionProps.java_version,
+    fabric_loader_version: fabric_loader_version,
+]
+
+processResources {
+    inputs.properties(placeholders)
+    filesMatching(['fabric.mod.json']) {
+        expand(placeholders)
+    }
+}
