@@ -1,36 +1,40 @@
 def (platformName, mcVersion) = project.name.split('-', 2) as List
 
-def versionProps = new Properties()
-rootProject.file("versions/${mcVersion}.properties").withInputStream {
-    versionProps.load(it)
-}
+def versionProps = gradle.versions[mcVersion]
 versionProps.each {
     key, value -> ext.set(key, value)
 }
 ext.mc = mcVersion
 
-def compatNames = (versionProps.compat ?: '').split(',')*.trim().findAll()
+def javaVersion = mcVersion ==~ /1\.20(\.[1-4])?/ ? 17 : mcVersion.startsWith('1.') ? 21 : 25
+
+def compatDirs = []
+[['common', 'compat'], [platformName, "${platformName}_compat".toString()]].each { module, key ->
+    (versionProps[key] ?: []).each { name ->
+        def dir = rootProject.file("$module/compat/$name")
+        if (!dir.directory) {
+            throw new GradleException("versions.json: ${mcVersion}.${key} lists '$name', but $module/compat/$name does not exist")
+        }
+        compatDirs << dir
+    }
+}
 
 apply plugin: 'java'
 
 group = mod_group
 version = mod_version
 base.archivesName = "$mod_id-$platformName-$mcVersion"
-java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 
 sourceSets.main {
     java.srcDirs = [
         rootProject.file('common/src/main/java'),
         rootProject.file("$platformName/src/main/java"),
-    ] + compatNames.collectMany {
-        [rootProject.file("common/compat/$it/java"), rootProject.file("$platformName/compat/$it/java")]
-    }
+    ] + compatDirs.collect { new File(it, 'java') }
     resources.srcDirs = [
         rootProject.file('common/src/main/resources'),
         rootProject.file("$platformName/src/main/resources"),
-    ] + compatNames.collectMany {
-        [rootProject.file("common/compat/$it/resources"), rootProject.file("$platformName/compat/$it/resources")]
-    }
+    ] + compatDirs.collect { new File(it, 'resources') }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -46,15 +50,23 @@ def placeholders = [
     mod_description: mod_description,
     mod_url: mod_url,
     mc_version: mcVersion,
-    java_version: versionProps.java_version,
-    fabric_loader_version: fabric_loader_version,
-    neo_version: versionProps.neo_version ? versionProps.neo_version: '',
+    java_version: javaVersion,
+    neo_version: versionProps.neo_version,
 ]
 
 processResources {
-    duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    inputs.properties(placeholders)
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    inputs.properties(placeholders.findAll { it.value != null })
     filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'META-INF/mods.toml']) {
         expand(placeholders)
     }
+}
+
+def collectJar = tasks.register('collectJar', Copy) {
+    from layout.buildDirectory.dir('libs')
+    into new File(rootDir, 'build/libs')
+    dependsOn 'assemble'
+}
+tasks.named('assemble') {
+    finalizedBy collectJar
 }

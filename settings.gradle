@@ -1,3 +1,6 @@
+import groovy.json.JsonParserType
+import groovy.json.JsonSlurper
+
 pluginManagement {
     repositories {
         maven { url = 'https://maven.fabricmc.net/' }
@@ -13,17 +16,13 @@ plugins {
 
 rootProject.name = 'cardinalcompass'
 
-file('versions').listFiles().findAll {
-    it.name.endsWith('.properties')
-}.sort {
-    it.name
-}.each {
-    file -> def mc = file.name - '.properties'
-    def props = new Properties()
-    file.withInputStream {
-        props.load(it)
-    }
-    props.getProperty('platforms').split(',')*.trim().each {
+def allVersions = new TreeMap<String, Map>(new JsonSlurper().setType(JsonParserType.LAX).parse(file('versions.json')))
+gradle.ext.versions = allVersions
+
+allVersions.each { mc, props ->
+    if (!props.compat) return
+
+    props.platforms.each {
         platform -> def name = "$platform-$mc"
         include name
         def dir = new File(rootDir, "targets/$name")

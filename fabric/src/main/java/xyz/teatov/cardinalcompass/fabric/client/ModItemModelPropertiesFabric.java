@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.core.Registry;
-import xyz.teatov.cardinalcompass.Compat;
+import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.client.CardinalCompassAngle;
 import xyz.teatov.cardinalcompass.client.ModItemModelProperties;
 
@@ -23,7 +23,7 @@ public class ModItemModelPropertiesFabric {
   ) {
     Registry.register(
       BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
-      Compat.id(name),
+      CardinalCompass.id(name),
       codec
     );
   }

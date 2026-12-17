@@ -2,7 +2,7 @@ package xyz.teatov.cardinalcompass.client;
 
 import net.minecraft.util.Mth;
 
-public final class CompassNeedle {
+public final class CardinalCompassAngleState {
 
   private float rotation;
   private float turnSpeed;

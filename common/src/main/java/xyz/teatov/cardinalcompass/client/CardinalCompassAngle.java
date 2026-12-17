@@ -14,7 +14,7 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
     CardinalCompassAngle::new
   );
 
-  private final CompassNeedle needle = new CompassNeedle();
+  private final CardinalCompassAngleState state = new CardinalCompassAngleState();
 
   @Override
   public float get(
@@ -25,14 +25,14 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
   ) {
     if (owner == null) return 0.0F;
 
-    float target = CompassNeedle.target(owner.getVisualRotationYInDegrees());
+    float target = CardinalCompassAngleState.target(owner.getVisualRotationYInDegrees());
 
     Minecraft client = Minecraft.getInstance();
     if (client.level == null || owner.asLivingEntity() != client.player) {
       return target;
     }
 
-    return needle.wobbleTowards(target, client.level.getGameTime());
+    return state.wobbleTowards(target, client.level.getGameTime());
   }
 
   public MapCodec<CardinalCompassAngle> type() {

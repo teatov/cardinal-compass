@@ -1,16 +1,24 @@
 apply from: rootProject.file('gradle/common.gradle')
-apply plugin: 'net.neoforged.moddev'
 
-neoForge {
-    version = neo_version
-    runs {
-        client { client() }
-        server {
-            server()
-            programArgument '--nogui'
-        }
+def legacy = mc == '1.20.1'
+apply plugin: legacy ? 'net.neoforged.moddev.legacyforge' : 'net.neoforged.moddev'
+
+def modding = extensions.getByName(legacy ? 'legacyForge' : 'neoForge')
+if (legacy) {
+    modding.enable {
+        neoForgeVersion = "$mc-$neo_version"
     }
-    mods {
-        "${mod_id}" { sourceSet(sourceSets.main) }
+} else {
+    modding.version = neo_version
+}
+
+modding.runs {
+    client { client() }
+    server {
+        server()
+        programArgument '--nogui'
     }
+}
+modding.mods {
+    "${mod_id}" { sourceSet(sourceSets.main) }
 }
