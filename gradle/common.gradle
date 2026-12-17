@@ -9,7 +9,7 @@ versionProps.each {
 }
 ext.mc = mcVersion
 
-def compatName = versionProps.compat
+def compatNames = (versionProps.compat ?: '').split(',')*.trim().findAll()
 
 apply plugin: 'java'
 
@@ -21,15 +21,14 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
 sourceSets.main {
     java.srcDirs = [
         rootProject.file('common/src/main/java'),
-        rootProject.file("common/compat/$compatName/java"),
         rootProject.file("$platformName/src/main/java"),
-        rootProject.file("$platformName/compat/$compatName/java"),
-    ]
+    ] + compatNames.collectMany {
+        [rootProject.file("common/compat/$it/java"), rootProject.file("$platformName/compat/$it/java")]
+    }
     resources.srcDirs = [
         rootProject.file('common/src/main/resources'),
-        rootProject.file("common/compat/$compatName/resources"),
         rootProject.file("$platformName/src/main/resources"),
-    ]
+    ] + compatNames.collect { rootProject.file("common/compat/$it/resources") }
 }
 
 tasks.withType(JavaCompile).configureEach {
