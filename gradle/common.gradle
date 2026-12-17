@@ -28,7 +28,9 @@ sourceSets.main {
     resources.srcDirs = [
         rootProject.file('common/src/main/resources'),
         rootProject.file("$platformName/src/main/resources"),
-    ] + compatNames.collect { rootProject.file("common/compat/$it/resources") }
+    ] + compatNames.collectMany {
+        [rootProject.file("common/compat/$it/resources"), rootProject.file("$platformName/compat/$it/resources")]
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -46,7 +48,7 @@ def placeholders = [
     mc_version: mcVersion,
     java_version: versionProps.java_version,
     fabric_loader_version: fabric_loader_version,
-    neo_version : versionProps.neo_version ? versionProps.neo_version : '',
+    neo_version: versionProps.neo_version ? versionProps.neo_version: '',
 ]
 
 processResources {
