@@ -52,6 +52,7 @@ def placeholders = [
 ]
 
 processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     inputs.properties(placeholders)
     filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'META-INF/mods.toml']) {
         expand(placeholders)

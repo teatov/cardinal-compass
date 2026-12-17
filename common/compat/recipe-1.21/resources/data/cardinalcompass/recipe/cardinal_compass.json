@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" # ", "#.#", " o "],
+  "key": {
+    "#": { "item": "minecraft:iron_ingot" },
+    ".": { "item": "minecraft:redstone" },
+    "o": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": {
+    "id": "cardinalcompass:cardinal_compass"
+  }
+}
