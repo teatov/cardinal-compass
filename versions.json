@@ -10,7 +10,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.4"
+      "recipe-1.20.4",
+      "advancement-1.20.4"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -36,7 +37,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.4"
+      "recipe-1.20.4",
+      "advancement-1.20.4"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -62,7 +64,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.4"
+      "recipe-1.20.4",
+      "advancement-1.20.4"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -87,7 +90,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.4"
+      "recipe-1.20.4",
+      "advancement-1.20.4"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -111,7 +115,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.6"
+      "recipe-1.20.6",
+      "advancement-1.20.6"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -135,7 +140,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.20.6"
+      "recipe-1.20.6",
+      "advancement-1.20.6"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -159,7 +165,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.21.1"
+      "recipe-1.21.1",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -183,7 +190,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-1.21.1"
+      "recipe-1.21.1",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -207,7 +215,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -231,7 +240,8 @@
       "model-property-1.21.3",
       "model-1.21.3",
       "model-property-type-1.21.3",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-1.21.3",
@@ -255,7 +265,8 @@
       "model-property-1.21.8",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -279,7 +290,8 @@
       "model-property-1.21.8",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -303,7 +315,8 @@
       "model-property-1.21.8",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -327,7 +340,8 @@
       "model-property-1.21.8",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -351,7 +365,8 @@
       "model-property-1.21.8",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -375,7 +390,8 @@
       "model-property-1.21.11",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -399,7 +415,8 @@
       "model-property-1.21.11",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -423,7 +440,8 @@
       "model-property-1.21.11",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -447,7 +465,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -471,7 +490,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -495,7 +515,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -519,7 +540,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.2"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -543,7 +565,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.4"
     ],
     "fabric_compat": [
       "model-property-26.3",
@@ -567,7 +590,8 @@
       "model-property-26.4",
       "model-26.4",
       "model-property-type-26.4",
-      "recipe-26.4"
+      "recipe-26.4",
+      "advancement-26.4"
     ],
     "fabric_compat": [
       "model-property-26.4",
