@@ -6,7 +6,7 @@ Can be crafted like a regular compass,
 but with an amethyst shard at the bottom middle,
 as a nod to jewel bearings used in compasses:
 
-![A crafting recipe on a 3 by 3 grid. Top row: Iron Ingot in the middle. Middle row: Iron Ingot, Redstone Dust, Iron Ingot. Bottom row: Amethyst Shard in the middle](./art/recipe.png)
+![A crafting recipe on a 3 by 3 grid. Top row: Iron Ingot in the middle. Middle row: Iron Ingot, Redstone Dust, Iron Ingot. Bottom row: Amethyst Shard in the middle.](./art/recipe.png)
 
 ## Why
 
