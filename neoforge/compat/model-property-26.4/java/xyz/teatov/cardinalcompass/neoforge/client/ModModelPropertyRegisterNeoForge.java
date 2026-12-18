@@ -10,11 +10,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.client.ModModelProperty;
 
-public class ModModelPropertyRegisterNeoForge
-  implements ModModelPropertyRegisterNeoForgeCompat
-{
+public class ModModelPropertyRegisterNeoForge {
 
-  @Override
   public void register(
     IEventBus modEventBus,
     String name,

@@ -8,11 +8,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import xyz.teatov.cardinalcompass.ModId;
 import xyz.teatov.cardinalcompass.client.ModModelProperty;
 
-public class ModModelPropertyRegisterNeoForge
-  implements ModModelPropertyRegisterNeoForgeCompat
-{
+public class ModModelPropertyRegisterNeoForge {
 
-  @Override
   public void register(
     IEventBus modEventBus,
     String name,

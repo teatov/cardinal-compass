@@ -18,10 +18,11 @@
       "item-properties-1.21.1"
     ],
     "neoforge_compat": [
-      "model-property-1.21.3",
-      "entry-client-1.20.5",
-      "metainf-1.20.3",
-      "pack-1.20.3"
+      "model-property-1.20.1",
+      "entry-client-1.20.1",
+      "metainf-1.20.1",
+      "pack-1.20.3",
+      "entry-1.20.1"
     ]
   },
   "1.20.2": {
@@ -46,7 +47,8 @@
       "model-property-1.21.3",
       "entry-client-1.20.5",
       "metainf-1.20.3",
-      "pack-1.20.3"
+      "pack-1.20.3",
+      "entry-26.4"
     ]
   },
   "1.20.3": {
@@ -71,7 +73,8 @@
       "model-property-1.21.3",
       "entry-client-1.20.5",
       "metainf-1.20.3",
-      "pack-1.20.3"
+      "pack-1.20.3",
+      "entry-26.4"
     ]
   },
   "1.20.4": {
@@ -94,7 +97,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-1.20.5",
-      "metainf-1.20.4"
+      "metainf-1.20.4",
+      "entry-26.4"
     ]
   },
   "1.20.5": {
@@ -117,7 +121,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-1.20.5",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.20.6": {
@@ -140,7 +145,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21": {
@@ -163,7 +169,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.1": {
@@ -186,7 +193,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.2": {
@@ -209,7 +217,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.3": {
@@ -232,7 +241,8 @@
     "neoforge_compat": [
       "model-property-1.21.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.4": {
@@ -255,7 +265,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.5": {
@@ -278,7 +289,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.6": {
@@ -301,7 +313,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.7": {
@@ -324,7 +337,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.8": {
@@ -347,7 +361,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.9": {
@@ -370,7 +385,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.10": {
@@ -393,7 +409,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "1.21.11": {
@@ -416,7 +433,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "26.1": {
@@ -439,7 +457,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "26.1.1": {
@@ -462,7 +481,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "26.1.2": {
@@ -485,7 +505,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.1.2"
+      "metainf-26.1.2",
+      "entry-26.4"
     ]
   },
   "26.2": {
@@ -508,7 +529,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.4"
+      "metainf-26.4",
+      "entry-26.4"
     ]
   },
   "26.3": {
@@ -531,7 +553,8 @@
     "neoforge_compat": [
       "model-property-26.3",
       "entry-client-26.4",
-      "metainf-26.4"
+      "metainf-26.4",
+      "entry-26.4"
     ]
   },
   "26.4": {
@@ -554,7 +577,8 @@
     "neoforge_compat": [
       "model-property-26.4",
       "entry-client-26.4",
-      "metainf-26.4"
+      "metainf-26.4",
+      "entry-26.4"
     ]
   }
 }
