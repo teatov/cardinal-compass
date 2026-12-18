@@ -16,11 +16,12 @@ plugins {
 
 rootProject.name = 'cardinalcompass'
 
-def allVersions = new TreeMap<String, Map>(new JsonSlurper().setType(JsonParserType.LAX).parse(file('versions.json')))
+def allVersions = new TreeMap<String, Map>(new JsonSlurper().setType(JsonParserType.LAX).parseText(providers.fileContents(layout.settingsDirectory.file('versions.json')).asText.get()))
+
 gradle.ext.versions = allVersions
 
 allVersions.each { mc, props ->
-    if (!props.compat) return
+    if (props.ignore) return
 
     props.platforms.each {
         platform -> def name = "$platform-$mc"
