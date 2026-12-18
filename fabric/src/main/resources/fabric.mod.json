@@ -9,7 +9,7 @@
     "sources": "${mod_url}"
   },
   "license": "${mod_license}",
-  "icon": "assets/cardinalcompass/icon.png",
+  "icon": "icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["xyz.teatov.cardinalcompass.fabric.CardinalCompassFabric"],

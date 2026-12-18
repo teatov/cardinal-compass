@@ -14,11 +14,28 @@
     "neo_version": "20.2.93"
   },
   "1.20.3": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.91.1+1.20.3",
-    "neo_version": "20.3.8-beta"
+    "neo_version": "20.3.8-beta",
+    "compat": [
+      "id-1.20.6",
+      "model-property-1.21.3",
+      "model-1.21.3",
+      "model-property-type-1.21.3",
+      "recipe-1.20.4"
+    ],
+    "fabric_compat": [
+      "model-property-1.21.3",
+      "creative-tab-1.21.11",
+      "item-properties-1.21.1"
+    ],
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-1.20.5",
+      "metainf-1.20.3",
+      "pack-1.20.3"
+    ]
   },
   "1.20.4": {
     "platforms": ["fabric", "neoforge"],
