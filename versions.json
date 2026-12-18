@@ -49,11 +49,23 @@
     "neo_version": "21.0.167"
   },
   "1.21.1": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.116.19+1.21.1",
-    "neo_version": "21.1.268"
+    "neo_version": "21.1.268",
+    "compat": [
+      "id-1.21.10",
+      "model-property-1.21.3",
+      "model-1.21.3",
+      "model-property-type-1.21.3",
+      "recipe-1.21.1"
+    ],
+    "fabric_compat": [
+      "model-property-1.21.3",
+      "creative-tab-1.21.11",
+      "item-properties-1.21.1"
+    ],
+    "neoforge_compat": ["model-property-1.21.3"]
   },
   "1.21.2": {
     "platforms": ["fabric", "neoforge"],
@@ -64,9 +76,14 @@
       "id-1.21.10",
       "model-property-1.21.3",
       "model-1.21.3",
-      "model-property-type-1.21.3"
+      "model-property-type-1.21.3",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-1.21.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-1.21.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-1.21.3"]
   },
   "1.21.3": {
@@ -78,9 +95,14 @@
       "id-1.21.10",
       "model-property-1.21.3",
       "model-1.21.3",
-      "model-property-type-1.21.3"
+      "model-property-type-1.21.3",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-1.21.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-1.21.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-1.21.3"]
   },
   "1.21.4": {
@@ -92,9 +114,14 @@
       "id-1.21.10",
       "model-property-1.21.8",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.5": {
@@ -106,9 +133,14 @@
       "id-1.21.10",
       "model-property-1.21.8",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.6": {
@@ -120,9 +152,14 @@
       "id-1.21.10",
       "model-property-1.21.8",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.7": {
@@ -134,9 +171,14 @@
       "id-1.21.10",
       "model-property-1.21.8",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.8": {
@@ -148,9 +190,14 @@
       "id-1.21.10",
       "model-property-1.21.8",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.9": {
@@ -162,9 +209,14 @@
       "id-1.21.10",
       "model-property-1.21.11",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.10": {
@@ -176,9 +228,14 @@
       "id-1.21.10",
       "model-property-1.21.11",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.11": {
@@ -190,9 +247,14 @@
       "id-26.4",
       "model-property-1.21.11",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-1.21.11",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.1": {
@@ -204,9 +266,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.1.1": {
@@ -218,9 +285,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.1.2": {
@@ -232,9 +304,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.2": {
@@ -246,9 +323,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.3": {
@@ -260,9 +342,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.3",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.3"]
   },
   "26.4": {
@@ -274,9 +361,14 @@
       "id-26.4",
       "model-property-26.4",
       "model-26.4",
-      "model-property-type-26.4"
+      "model-property-type-26.4",
+      "recipe-26.4"
     ],
-    "fabric_compat": ["model-property-26.4", "creative-tab-26.4"],
+    "fabric_compat": [
+      "model-property-26.4",
+      "creative-tab-26.4",
+      "item-properties-26.4"
+    ],
     "neoforge_compat": ["model-property-26.4"]
   }
 }

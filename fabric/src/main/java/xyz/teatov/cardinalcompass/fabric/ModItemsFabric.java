@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import xyz.teatov.cardinalcompass.ModItemIds;
+import xyz.teatov.cardinalcompass.ModItemPropertiesFabric;
 import xyz.teatov.cardinalcompass.ModItems;
 
 public class ModItemsFabric {
@@ -31,7 +32,9 @@ public class ModItemsFabric {
     Function<Item.Properties, Item> itemFactory,
     Item.Properties settings
   ) {
-    Item item = itemFactory.apply(settings.setId(itemKey));
+    Item item = itemFactory.apply(
+      ModItemPropertiesFabric.withId(settings, itemKey)
+    );
     Registry.register(BuiltInRegistries.ITEM, itemKey, item);
     return item;
   }
