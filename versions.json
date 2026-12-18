@@ -77,25 +77,31 @@
     "neo_version": "21.4.161"
   },
   "1.21.5": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.128.2+1.21.5",
-    "neo_version": "21.5.101"
+    "neo_version": "21.5.101",
+    "compat": ["id-1.21.10", "model-property-1.21.8"],
+    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.6": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.128.2+1.21.6",
-    "neo_version": "21.6.20-beta"
+    "neo_version": "21.6.20-beta",
+    "compat": ["id-1.21.10", "model-property-1.21.8"],
+    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.7": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.129.0+1.21.7",
-    "neo_version": "21.7.25-beta"
+    "neo_version": "21.7.25-beta",
+    "compat": ["id-1.21.10", "model-property-1.21.8"],
+    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.8": {
     "platforms": ["fabric", "neoforge"],
