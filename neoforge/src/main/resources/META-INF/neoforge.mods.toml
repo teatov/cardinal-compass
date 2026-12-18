@@ -1,5 +1,3 @@
-modLoader="javafml"
-loaderVersion="[1,)"
 license="${mod_license}"
 
 [[mods]]
@@ -7,9 +5,10 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="${mod_url}"
-#logoFile="examplemod.png" #optional
+logoFile="assets/cardinalcompass/icon.png"
 authors="${mod_author}"
 description="${mod_description}"
+license="${mod_license}"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
