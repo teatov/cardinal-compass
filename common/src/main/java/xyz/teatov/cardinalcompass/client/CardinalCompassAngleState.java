@@ -1,6 +1,10 @@
 package xyz.teatov.cardinalcompass.client;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.Nullable;
 
 public final class CardinalCompassAngleState {
 
@@ -8,8 +12,24 @@ public final class CardinalCompassAngleState {
   private float turnSpeed;
   private long lastTick;
 
-  public static float target(float viewerYawDegrees) {
-    return Mth.positiveModulo(0.5F - viewerYawDegrees / 360.0F, 1.0F);
+  public float get(
+    final @Nullable ClientLevel level,
+    final @Nullable Entity owner,
+    @Nullable Float visualRotationY
+  ) {
+    if (owner == null && visualRotationY == null) return 0.0F;
+    if (owner != null && visualRotationY == null) {
+      visualRotationY = owner.getVisualRotationYInDegrees();
+    }
+
+    float target = Mth.positiveModulo(0.5F - visualRotationY / 360.0F, 1.0F);
+
+    Minecraft client = Minecraft.getInstance();
+    if (owner == null || client.level == null || owner != client.player) {
+      return target;
+    }
+
+    return wobbleTowards(target, client.level.getGameTime());
   }
 
   public float wobbleTowards(float target, long tick) {
