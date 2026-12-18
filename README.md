@@ -37,4 +37,4 @@ multi-loader and multi-version mod development.
 I wanted to try and do that without any helper frameworks
 such as [Architectury](https://github.com/architectury/architectury-api).
 And the system I devised is pretty wild. You can take a look
-at the source code [here](https://github.com/teatov/cardinal-compass).
+at the source code [here](https://github.com/teatov/cardinalcompass).
