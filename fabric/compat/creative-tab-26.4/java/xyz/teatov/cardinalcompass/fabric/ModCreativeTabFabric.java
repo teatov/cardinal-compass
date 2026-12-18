@@ -5,9 +5,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 
-final class ModCreativeTabsFabric {
+final class ModCreativeTabFabric implements ModCreativeTabFabricCompat {
 
-  static void add(ResourceKey<CreativeModeTab> tab, Item item) {
+  public void add(ResourceKey<CreativeModeTab> tab, Item item) {
     CreativeModeTabEvents.modifyOutputEvent(tab).register(entries ->
       entries.accept(item)
     );

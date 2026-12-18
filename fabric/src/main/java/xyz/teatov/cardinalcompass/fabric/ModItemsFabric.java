@@ -10,6 +10,9 @@ import xyz.teatov.cardinalcompass.ModItems;
 
 public class ModItemsFabric {
 
+  public static final ModCreativeTabFabric CREATIVE_TAB_COMPAT =
+    new ModCreativeTabFabric();
+
   public static final Item CARDINAL_COMPASS = register(
     ModItemIds.CARDINAL_COMPASS,
     Item::new,
@@ -17,7 +20,7 @@ public class ModItemsFabric {
   );
 
   public static void initialize() {
-    ModCreativeTabsFabric.add(
+    CREATIVE_TAB_COMPAT.add(
       ModItems.CARDINAL_COMPASS_CREATIVE_TAB,
       CARDINAL_COMPASS
     );

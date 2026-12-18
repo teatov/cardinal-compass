@@ -1,17 +1,15 @@
 package xyz.teatov.cardinalcompass.fabric.client;
 
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
-import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.client.CardinalCompassAngle;
 import xyz.teatov.cardinalcompass.client.ModItemModelProperties;
 
 public class ModItemModelPropertiesFabric {
 
-  public static final ModModelPropertyRegisterFabric COMPAT =
+  public static final ModModelPropertyRegisterFabric MODEL_PROPERTY_COMPAT =
     new ModModelPropertyRegisterFabric();
 
   public static void initialize() {
-    COMPAT.register(
+    MODEL_PROPERTY_COMPAT.register(
       ModItemModelProperties.CARDINAL_MODEL_PROPERTY_NAME,
       CardinalCompassAngle.MAP_CODEC
     );
