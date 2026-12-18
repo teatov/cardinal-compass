@@ -1,24 +1,37 @@
 apply from: rootProject.file('gradle/common.gradle')
 
-def legacy = mc == '1.20.1'
-apply plugin: legacy ? 'net.neoforged.moddev.legacyforge' : 'net.neoforged.moddev'
+if (mc == '1.20.1') {
+    apply plugin: 'net.neoforged.moddev.legacyforge'
 
-def modding = extensions.getByName(legacy ? 'legacyForge' : 'neoForge')
-if (legacy) {
-    modding.enable {
-        neoForgeVersion = "$mc-$neo_version"
+    legacyForge {
+        enable { neoForgeVersion = "$mc-$neo_version" }
+        runs {
+            client { client() }
+            server {
+                server()
+                programArgument '--nogui'
+            }
+        }
+        mods {
+            "${mod_id}" { sourceSet(sourceSets.main) }
+        }
     }
 } else {
-    modding.version = neo_version
-}
+    apply plugin: 'net.neoforged.gradle.userdev'
 
-modding.runs {
-    client { client() }
-    server {
-        server()
-        programArgument '--nogui'
+    dependencies {
+        implementation "net.neoforged:neoforge:${neo_version}"
     }
-}
-modding.mods {
-    "${mod_id}" { sourceSet(sourceSets.main) }
+
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            workingDirectory project.layout.projectDirectory.dir('run').dir(name)
+            modSource project.sourceSets.main
+        }
+        client {}
+        server {
+            argument '--nogui'
+        }
+    }
 }
