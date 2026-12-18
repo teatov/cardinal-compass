@@ -59,6 +59,7 @@ def placeholders = [
     mc_version: mcVersion,
     java_version: javaVersion,
     neo_version: versionProps.neo_version,
+    pack_format: versionProps.pack_format,
 ]
 
 processResources {
@@ -67,7 +68,8 @@ processResources {
     filesMatching([
         'fabric.mod.json',
         'META-INF/neoforge.mods.toml',
-        'META-INF/mods.toml'
+        'META-INF/mods.toml',
+        'pack.mcmeta'
     ]) {
         expand(placeholders)
     }
