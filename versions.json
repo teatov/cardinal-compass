@@ -112,18 +112,20 @@
     "neo_version": "21.9.16-beta"
   },
   "1.21.10": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.138.4+1.21.10",
-    "neo_version": "21.10.64"
+    "neo_version": "21.10.64",
+    "compat": ["id-1.21.10"],
+    "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
+    "neoforge_compat": ["model-property-26.3"]
   },
   "1.21.11": {
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.141.7+1.21.11",
     "neo_version": "21.11.48",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-1.21.11"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -132,7 +134,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.145.1+26.1",
     "neo_version": "26.1.0.19-beta",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -141,7 +143,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.145.4+26.1.1",
     "neo_version": "26.1.1.15-beta",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -150,7 +152,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.155.5+26.1.2",
     "neo_version": "26.1.2.130",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -159,7 +161,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.161.2+26.2",
     "neo_version": "26.2.0.95",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -168,7 +170,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.169.4+26.3",
     "neo_version": "26.3.0.119",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.3", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.3"]
   },
@@ -177,7 +179,7 @@
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.169.4+26.4",
     "neo_version": "26.4.0.34-beta",
-    "compat": [],
+    "compat": ["id-26.4"],
     "fabric_compat": ["model-property-26.4", "creative-tab-26.4"],
     "neoforge_compat": ["model-property-26.4"]
   }

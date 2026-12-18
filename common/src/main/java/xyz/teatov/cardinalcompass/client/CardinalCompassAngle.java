@@ -6,7 +6,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class CardinalCompassAngle implements RangeSelectItemModelProperty {
 
@@ -14,7 +14,8 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
     CardinalCompassAngle::new
   );
 
-  private final CardinalCompassAngleState state = new CardinalCompassAngleState();
+  private final CardinalCompassAngleState state =
+    new CardinalCompassAngleState();
 
   @Override
   public float get(
@@ -25,7 +26,9 @@ public class CardinalCompassAngle implements RangeSelectItemModelProperty {
   ) {
     if (owner == null) return 0.0F;
 
-    float target = CardinalCompassAngleState.target(owner.getVisualRotationYInDegrees());
+    float target = CardinalCompassAngleState.target(
+      owner.getVisualRotationYInDegrees()
+    );
 
     Minecraft client = Minecraft.getInstance();
     if (client.level == null || owner.asLivingEntity() != client.player) {
