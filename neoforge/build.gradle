@@ -16,7 +16,7 @@ if (mc == '1.20.1') {
             "${mod_id}" { sourceSet(sourceSets.main) }
         }
     }
-} else if (false) {
+} else if (mc == '1.20.5' || mc == '1.20.3' || mc == '1.20.2') {
     apply plugin: 'net.neoforged.gradle.userdev'
 
     def bytecodeVersion = java.toolchain.languageVersion.get().asInt()
