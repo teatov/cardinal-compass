@@ -2,14 +2,11 @@ package xyz.teatov.cardinalcompass.neoforge.client;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
-import xyz.teatov.cardinalcompass.CardinalCompass;
 
-@Mod(CardinalCompass.MOD_ID)
-public class CardinalCompassClientNeoForge {
+public final class ModClientEntryNeoForge {
 
-  public CardinalCompassClientNeoForge(IEventBus modEventBus) {
+  public static void initialize(IEventBus modEventBus) {
     if (FMLEnvironment.dist == Dist.CLIENT) {
       ModItemModelPropertiesNeoForge.initialize(modEventBus);
     }

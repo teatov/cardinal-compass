@@ -7,7 +7,5 @@
     ".": { "item": "minecraft:redstone" },
     "o": { "item": "minecraft:amethyst_shard" }
   },
-  "result": {
-    "id": "cardinalcompass:cardinal_compass"
-  }
+  "result": { "id": "cardinalcompass:cardinal_compass" }
 }

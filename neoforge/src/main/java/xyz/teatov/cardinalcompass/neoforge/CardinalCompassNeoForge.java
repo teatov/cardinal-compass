@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import xyz.teatov.cardinalcompass.CardinalCompass;
 import xyz.teatov.cardinalcompass.ModItemIds;
 import xyz.teatov.cardinalcompass.ModItems;
+import xyz.teatov.cardinalcompass.neoforge.client.ModClientEntryNeoForge;
 
 @Mod(CardinalCompass.MOD_ID)
 public class CardinalCompassNeoForge {
@@ -26,6 +27,7 @@ public class CardinalCompassNeoForge {
   ) {
     ITEMS.register(modEventBus);
     modEventBus.addListener(this::addCreative);
+    ModClientEntryNeoForge.initialize(modEventBus);
   }
 
   private void addCreative(BuildCreativeModeTabContentsEvent event) {

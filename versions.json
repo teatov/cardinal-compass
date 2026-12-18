@@ -21,11 +21,27 @@
     "neo_version": "20.3.8-beta"
   },
   "1.20.4": {
-    "ignore": true,
     "platforms": ["fabric", "neoforge"],
     "fabric_loader_version": "0.20.1",
     "fabric_api_version": "0.97.3+1.20.4",
-    "neo_version": "20.4.253"
+    "neo_version": "20.4.253",
+    "compat": [
+      "id-1.20.6",
+      "model-property-1.21.3",
+      "model-1.21.3",
+      "model-property-type-1.21.3",
+      "recipe-1.20.4"
+    ],
+    "fabric_compat": [
+      "model-property-1.21.3",
+      "creative-tab-1.21.11",
+      "item-properties-1.21.1"
+    ],
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-1.20.5",
+      "metainf-1.20.4"
+    ]
   },
   "1.20.5": {
     "platforms": ["fabric", "neoforge"],
@@ -44,7 +60,11 @@
       "creative-tab-1.21.11",
       "item-properties-1.21.1"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-1.20.5"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-1.20.5",
+      "metainf-26.4"
+    ]
   },
   "1.20.6": {
     "platforms": ["fabric", "neoforge"],
@@ -63,7 +83,11 @@
       "creative-tab-1.21.11",
       "item-properties-1.21.1"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21": {
     "platforms": ["fabric", "neoforge"],
@@ -82,7 +106,11 @@
       "creative-tab-1.21.11",
       "item-properties-1.21.1"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.1": {
     "platforms": ["fabric", "neoforge"],
@@ -101,7 +129,11 @@
       "creative-tab-1.21.11",
       "item-properties-1.21.1"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.2": {
     "platforms": ["fabric", "neoforge"],
@@ -120,7 +152,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.3": {
     "platforms": ["fabric", "neoforge"],
@@ -139,7 +175,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-1.21.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-1.21.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.4": {
     "platforms": ["fabric", "neoforge"],
@@ -158,7 +198,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.5": {
     "platforms": ["fabric", "neoforge"],
@@ -177,7 +221,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.6": {
     "platforms": ["fabric", "neoforge"],
@@ -196,7 +244,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.7": {
     "platforms": ["fabric", "neoforge"],
@@ -215,7 +267,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.8": {
     "platforms": ["fabric", "neoforge"],
@@ -234,7 +290,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.9": {
     "platforms": ["fabric", "neoforge"],
@@ -253,7 +313,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.10": {
     "platforms": ["fabric", "neoforge"],
@@ -272,7 +336,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "1.21.11": {
     "platforms": ["fabric", "neoforge"],
@@ -291,7 +359,11 @@
       "creative-tab-1.21.11",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.1": {
     "platforms": ["fabric", "neoforge"],
@@ -310,7 +382,11 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.1.1": {
     "platforms": ["fabric", "neoforge"],
@@ -329,7 +405,11 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.1.2": {
     "platforms": ["fabric", "neoforge"],
@@ -348,7 +428,11 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.2": {
     "platforms": ["fabric", "neoforge"],
@@ -367,7 +451,11 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.3": {
     "platforms": ["fabric", "neoforge"],
@@ -386,7 +474,11 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.3", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.3",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   },
   "26.4": {
     "platforms": ["fabric", "neoforge"],
@@ -405,6 +497,10 @@
       "creative-tab-26.4",
       "item-properties-26.4"
     ],
-    "neoforge_compat": ["model-property-26.4", "entry-client-26.4"]
+    "neoforge_compat": [
+      "model-property-26.4",
+      "entry-client-26.4",
+      "metainf-26.4"
+    ]
   }
 }
