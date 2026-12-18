@@ -1,0 +1,23 @@
+{
+  "project": "cardinalcompass",
+  "version_type": "release",
+  "featured": false,
+  "environment": "both",
+  "changelog": "- First version. Added the Cardinal Compass.\n\n**Full Changelog**: https://github.com/teatov/cardinalcompass/commits/v1.0.0",
+  "name_template": "{mod_name} {mod_version} ({platform_label} {mc})",
+  "version_number_template": "{mod_version}+{platform}-{mc}",
+  "dependencies": {
+    "fabric": [
+      {
+        "project": "fabric-api",
+        "type": "required",
+        "version_from": "fabric_api_version"
+      }
+    ]
+  },
+  "overrides": {
+    "neoforge-1.20.1": {
+      "loaders": ["neoforge", "forge"]
+    }
+  }
+}

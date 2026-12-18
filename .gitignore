@@ -43,3 +43,12 @@ replay_*.log
 # output
 
 targets/
+
+# env
+
+.env
+
+# python
+
+.ruff_cache/
+.venv/
