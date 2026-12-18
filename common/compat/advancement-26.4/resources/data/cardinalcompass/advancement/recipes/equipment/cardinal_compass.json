@@ -4,13 +4,19 @@
     "has_iron_ingot": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "items": [{ "items": ["minecraft:iron_ingot"] }]
+        "items": [{ "items": "minecraft:iron_ingot" }]
       }
     },
     "has_redstone": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "items": [{ "items": ["minecraft:redstone"] }]
+        "items": [{ "items": "minecraft:redstone" }]
+      }
+    },
+    "has_amethyst_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "minecraft:amethyst_shard" }]
       }
     },
     "has_the_recipe": {
@@ -22,7 +28,7 @@
   },
   "requirements": [
     ["has_iron_ingot", "has_the_recipe"],
-    ["has_redstone", "has_the_recipe"]
+    ["has_redstone", "has_amethyst_shard", "has_the_recipe"]
   ],
   "rewards": {
     "recipes": ["cardinalcompass:cardinal_compass"]

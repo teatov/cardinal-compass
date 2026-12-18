@@ -13,6 +13,12 @@
         "items": [{ "items": "minecraft:redstone" }]
       }
     },
+    "has_amethyst_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "minecraft:amethyst_shard" }]
+      }
+    },
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
@@ -22,7 +28,7 @@
   },
   "requirements": [
     ["has_iron_ingot", "has_the_recipe"],
-    ["has_redstone", "has_the_recipe"]
+    ["has_redstone", "has_amethyst_shard", "has_the_recipe"]
   ],
   "rewards": {
     "recipes": ["cardinalcompass:cardinal_compass"]
