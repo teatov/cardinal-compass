@@ -16,7 +16,7 @@ if (mc == '1.20.1') {
             "${mod_id}" { sourceSet(sourceSets.main) }
         }
     }
-} else {
+} else if (false) {
     apply plugin: 'net.neoforged.gradle.userdev'
 
     def bytecodeVersion = java.toolchain.languageVersion.get().asInt()
@@ -38,6 +38,22 @@ if (mc == '1.20.1') {
         client {}
         server {
             argument '--nogui'
+        }
+    }
+} else {
+    apply plugin: 'net.neoforged.moddev'
+
+    neoForge {
+        version = neo_version
+        runs {
+            client { client() }
+            server {
+                server()
+                programArgument '--nogui'
+            }
+        }
+        mods {
+            "${mod_id}" { sourceSet(sourceSets.main) }
         }
     }
 }
