@@ -16,7 +16,11 @@ plugins {
 
 rootProject.name = 'cardinalcompass'
 
-def allVersions = new TreeMap<String, Map>(new JsonSlurper().setType(JsonParserType.LAX).parseText(providers.fileContents(layout.settingsDirectory.file('versions.json')).asText.get()))
+def allVersions = new TreeMap<String, Map>(
+    new JsonSlurper().setType(JsonParserType.LAX).parseText(
+        providers.fileContents(layout.settingsDirectory.file('versions.json')
+    ).asText.get())
+)
 
 gradle.ext.versions = allVersions
 
