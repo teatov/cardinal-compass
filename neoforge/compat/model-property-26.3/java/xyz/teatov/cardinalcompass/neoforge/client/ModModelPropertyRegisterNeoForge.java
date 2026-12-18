@@ -1,10 +1,11 @@
 package xyz.teatov.cardinalcompass.neoforge.client;
 
-import com.mojang.serialization.MapCodec;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+import java.util.function.Supplier;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import xyz.teatov.cardinalcompass.ModId;
+import xyz.teatov.cardinalcompass.client.ModModelProperty;
 
 public class ModModelPropertyRegisterNeoForge
   implements ModModelPropertyRegisterNeoForgeCompat
@@ -14,10 +15,11 @@ public class ModModelPropertyRegisterNeoForge
   public void register(
     IEventBus modEventBus,
     String name,
-    MapCodec<? extends RangeSelectItemModelProperty> codec
+    Supplier<? extends Item> item,
+    ModModelProperty modelProperty
   ) {
     modEventBus.addListener((RegisterRangeSelectItemModelPropertyEvent event) ->
-      event.register(ModId.id(name), codec)
+      event.register(ModId.id(name), modelProperty.type())
     );
   }
 }

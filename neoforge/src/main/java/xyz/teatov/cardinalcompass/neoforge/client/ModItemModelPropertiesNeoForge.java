@@ -3,6 +3,7 @@ package xyz.teatov.cardinalcompass.neoforge.client;
 import net.neoforged.bus.api.IEventBus;
 import xyz.teatov.cardinalcompass.client.CardinalCompassAngle;
 import xyz.teatov.cardinalcompass.client.ModItemModelProperties;
+import xyz.teatov.cardinalcompass.neoforge.CardinalCompassNeoForge;
 
 public class ModItemModelPropertiesNeoForge {
 
@@ -13,7 +14,8 @@ public class ModItemModelPropertiesNeoForge {
     MODEL_PROPERTY_COMPAT.register(
       modEventBus,
       ModItemModelProperties.CARDINAL_MODEL_PROPERTY_NAME,
-      CardinalCompassAngle.MAP_CODEC
+      CardinalCompassNeoForge.CARDINAL_COMPASS,
+      new CardinalCompassAngle()
     );
   }
 }

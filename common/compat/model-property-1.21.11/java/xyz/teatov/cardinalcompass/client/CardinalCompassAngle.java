@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-public class CardinalCompassAngle implements RangeSelectItemModelProperty {
+public class CardinalCompassAngle implements ModModelProperty {
 
   public static final MapCodec<CardinalCompassAngle> MAP_CODEC = MapCodec.unit(
     CardinalCompassAngle::new

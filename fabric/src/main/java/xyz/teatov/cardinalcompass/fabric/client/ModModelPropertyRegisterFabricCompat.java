@@ -1,11 +1,8 @@
 package xyz.teatov.cardinalcompass.fabric.client;
 
-import com.mojang.serialization.MapCodec;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+import net.minecraft.world.item.Item;
+import xyz.teatov.cardinalcompass.client.ModModelProperty;
 
 public interface ModModelPropertyRegisterFabricCompat {
-  <T extends RangeSelectItemModelProperty> void register(
-    String name,
-    MapCodec<T> codec
-  );
+  void register(String name, Item item, ModModelProperty property);
 }
