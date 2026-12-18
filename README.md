@@ -19,7 +19,7 @@ Well, during my time I have encountered several circumstances
 when that won't work:
 
 - You're underground
-- You're in other dimensions
+- You're in another dimension
 - The server's daylight cycle is disabled or very slow
 
 And, of course, you won't need to use the F3 menu.
