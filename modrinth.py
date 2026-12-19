@@ -8,7 +8,9 @@ MODRINTH_TOKEN comes from the environment or .env.
 
   ./modrinth.py
   ./modrinth.py --only neoforge-1.20.1 fabric-26.4
-  ./modrinth.py --exclude fabric-1.20.1
+  ./modrinth.py --skip fabric-1.20.1
+  ./modrinth.py --delete --only neoforge-1.20.1
+  ./modrinth.py --delete-all
 """
 
 import argparse
@@ -112,15 +114,24 @@ def per_platform(cfg: JsonObj, key: str, platform: str) -> list[object]:
     return items(raw) if raw else []
 
 
+def matches(version_number: str, target: str) -> bool:
+    tag = version_number.split("+", 1)[-1]
+    return tag == target or tag.startswith(target + "-")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     _ = parser.add_argument("--only", nargs="+", default=[], metavar="TARGET")
     _ = parser.add_argument("--skip", nargs="+", default=[], metavar="TARGET")
+    _ = parser.add_argument("--delete", action="store_true")
+    _ = parser.add_argument("--delete-all", action="store_true")
     args = parser.parse_args()
     only = cast(list[str], args.only)
     skip = cast(list[str], args.skip)
+    delete = cast(bool, args.delete)
+    delete_all = cast(bool, args.delete_all)
 
     versions_text = VERSIONS.read_text(encoding="utf-8")
     versions = obj(cast(object, json.loads(versions_text)))
@@ -162,8 +173,50 @@ def main() -> None:
     response = get(f"/project/{pid}/version")
     response.raise_for_status()
     existing = {
-        text(obj(v).get("version_number")) for v in items(cast(object, response.json()))
+        text(obj(v).get("version_number")): text(obj(v).get("id"))
+        for v in items(cast(object, response.json()))
     }
+
+    def remove(version_id_: str) -> None:
+        response = session.delete(API + f"/version/{version_id_}", timeout=60)
+        if not response.ok:
+            fail(f"HTTP {response.status_code}: {response.text}")
+
+    if delete_all:
+        selected = {
+            number: existing_id
+            for number, existing_id in existing.items()
+            if (not only or any(matches(number, name) for name in only))
+            and not any(matches(number, name) for name in skip)
+        }
+        if not selected:
+            print(f"no matching versions in {slug}")
+            return
+        for number in selected:
+            print(f"[delete] {number}")
+        try:
+            answer = input(
+                f"delete {len(selected)} versions? type '{slug}' to confirm: "
+            )
+        except EOFError:
+            answer = ""
+        if answer.strip() != slug:
+            fail("not confirmed, nothing deleted")
+        removed = 0
+        failures: list[str] = []
+        for number, existing_id in selected.items():
+            try:
+                remove(existing_id)
+                removed += 1
+            except (Failure, requests.RequestException) as error:
+                print(f"  FAILED: {number}: {error}")
+                failures.append(f"{number} ({error})")
+        print(f"\ndeleted {removed}, failed {len(failures)}")
+        for entry in failures:
+            print(f"  failed: {entry}")
+        if failures:
+            sys.exit(1)
+        return
 
     targets = load_targets(versions_text)
     names = {t.name for t in targets}
@@ -195,6 +248,14 @@ def main() -> None:
         version_number = text(
             cfg.get("version_number_template", "{mod_version}+{platform}-{mc}")
         ).format(**variables)
+        if delete:
+            existing_id = existing.get(version_number)
+            if existing_id is None:
+                print(f"[skip] {target}: {version_number} not found")
+                return False
+            print(f"[delete] {target}: {version_number}")
+            remove(existing_id)
+            return True
         if version_number in existing:
             print(f"[skip] {target}: {version_number} already exists")
             return False
@@ -262,7 +323,7 @@ def main() -> None:
         print(f"  ok: https://modrinth.com/mod/{slug}/version/{created}")
         return True
 
-    uploaded: list[str] = []
+    done: list[str] = []
     skipped: list[str] = []
     failed: list[str] = []
     for group in targets:
@@ -271,7 +332,7 @@ def main() -> None:
             continue
         try:
             if upload(group):
-                uploaded.append(target)
+                done.append(target)
                 time.sleep(1)
             else:
                 skipped.append(target)
@@ -282,7 +343,8 @@ def main() -> None:
             print(f"  FAILED: {reason}")
             failed.append(f"{target} ({reason})")
 
-    print(f"\nuploaded {len(uploaded)}, skipped {len(skipped)}, failed {len(failed)}")
+    verb = "deleted" if delete else "uploaded"
+    print(f"\n{verb} {len(done)}, skipped {len(skipped)}, failed {len(failed)}")
     for entry in failed:
         print(f"  failed: {entry}")
     if failed:
