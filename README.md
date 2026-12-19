@@ -23,6 +23,7 @@ when that won't work:
 - The server's daylight cycle is disabled or very slow
 
 And, of course, you won't need to use the F3 menu.
+And I looove diegetic navigation.
 
 But if the regular compass doesn't work in other dimensions,
 why should this one work? Doesnt that break Minecraft's internal consistency?
