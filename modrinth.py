@@ -32,8 +32,12 @@ ENVIRONMENTS = {
 JsonObj = dict[str, object]
 
 
+class Failure(Exception):
+    pass
+
+
 def fail(message: str) -> NoReturn:
-    sys.exit(f"error: {message}")
+    raise Failure(message)
 
 
 def obj(value: object) -> JsonObj:
@@ -81,10 +85,10 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     _ = parser.add_argument("--only", nargs="+", default=[], metavar="TARGET")
-    _ = parser.add_argument("--exclude", nargs="+", default=[], metavar="TARGET")
+    _ = parser.add_argument("--skip", nargs="+", default=[], metavar="TARGET")
     args = parser.parse_args()
     only = cast(list[str], args.only)
-    exclude = cast(list[str], args.exclude)
+    skip = cast(list[str], args.skip)
 
     versions = obj(load_json(ROOT / "versions.json"))
     config = obj(load_json(ROOT / "modrinth.json"))
@@ -140,15 +144,12 @@ def main() -> None:
         for platform in map(text, items(obj(versions[mc]).get("platforms", [])))
     ]
     names = {f"{p}-{mc}" for p, mc in targets}
-    for name in only + exclude:
+    for name in only + skip:
         if name not in names:
             fail(f"unknown target '{name}'. Targets: {', '.join(sorted(names))}")
 
-    failed: list[str] = []
-    for platform, mc in targets:
+    def upload(platform: str, mc: str) -> bool:
         target = f"{platform}-{mc}"
-        if (only and target not in only) or target in exclude:
-            continue
 
         cfg = {k: v for k, v in config.items() if k != "overrides"}
         overrides = obj(config.get("overrides", {}))
@@ -169,11 +170,11 @@ def main() -> None:
         ).format(**variables)
         if version_number in existing:
             print(f"[skip] {target}: {version_number} already exists")
-            continue
+            return False
         jar = ROOT / "build" / "libs" / f"{mod_id}-{platform}-{mc}-{mod_version}.jar"
         if not jar.is_file():
             print(f"[skip] {target}: {jar} not found")
-            continue
+            return False
 
         dependencies: list[JsonObj] = []
         for dep in map(obj, per_platform(cfg, "dependencies", platform)):
@@ -227,18 +228,41 @@ def main() -> None:
                 },
                 timeout=300,
             )
-        if response.ok:
-            print(
-                f"  ok: https://modrinth.com/mod/{slug}/version/{obj(cast(object, response.json())).get('id')}"
-            )
-        else:
-            failed.append(target)
-            print(f"  FAILED ({response.status_code}): {response.text}")
-        time.sleep(1)
+        if not response.ok:
+            fail(f"HTTP {response.status_code}: {response.text}")
+        created = obj(cast(object, response.json())).get("id")
+        print(f"  ok: https://modrinth.com/mod/{slug}/version/{created}")
+        return True
 
+    uploaded: list[str] = []
+    skipped: list[str] = []
+    failed: list[str] = []
+    for platform, mc in targets:
+        target = f"{platform}-{mc}"
+        if (only and target not in only) or target in skip:
+            continue
+        try:
+            if upload(platform, mc):
+                uploaded.append(target)
+                time.sleep(1)
+            else:
+                skipped.append(target)
+        except (Failure, requests.RequestException, KeyError) as error:
+            reason = (
+                f"missing key {error}" if isinstance(error, KeyError) else str(error)
+            )
+            print(f"  FAILED: {reason}")
+            failed.append(f"{target} ({reason})")
+
+    print(f"\nuploaded {len(uploaded)}, skipped {len(skipped)}, failed {len(failed)}")
+    for entry in failed:
+        print(f"  failed: {entry}")
     if failed:
-        sys.exit(f"failed: {', '.join(failed)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Failure as error:
+        sys.exit(f"error: {error}")
