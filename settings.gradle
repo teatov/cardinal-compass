@@ -1,4 +1,3 @@
-import groovy.json.JsonParserType
 import groovy.json.JsonSlurper
 
 pluginManagement {
@@ -16,23 +15,29 @@ plugins {
 
 rootProject.name = 'cardinalcompass'
 
-def allVersions = new TreeMap<String, Map>(
-    new JsonSlurper().setType(JsonParserType.LAX).parseText(
-        providers.fileContents(layout.settingsDirectory.file('versions.json')
-    ).asText.get())
-)
+def versionsText = providers.fileContents(layout.settingsDirectory.file('versions.json')).asText.get()
+def targetsText = providers.fileContents(layout.settingsDirectory.file('targets.json')).asText.get()
 
-gradle.ext.versions = allVersions
+def sha256 = { String text ->
+    java.security.MessageDigest.getInstance('SHA-256')
+        .digest(text.replace('\r\n', '\n').getBytes('UTF-8')).encodeHex().toString()
+}
 
-allVersions.each { mc, props ->
-    if (props.ignore) return
-
-    props.platforms.each {
-        platform -> def name = "$platform-$mc"
-        include name
-        def dir = new File(rootDir, "targets/$name")
-        dir.mkdirs()
-        project(":$name").projectDir = dir
-        project(":$name").buildFileName = "../../$platform/build.gradle"
+def versions = new JsonSlurper().parseText(versionsText) as Map
+def targets = (new JsonSlurper().parseText(targetsText) as Map).with { data ->
+    if (data.source_sha256 != sha256(versionsText)) {
+        throw new GradleException('targets.json is out of date with versions.json, run ./targets.py')
     }
+    data.targets
+}
+
+gradle.ext.versions = versions
+gradle.ext.targets = targets.collectEntries { [(it.name): it] }
+
+targets.each { target ->
+    include target.name
+    def dir = new File(rootDir, "targets/${target.name}")
+    dir.mkdirs()
+    project(":${target.name}").projectDir = dir
+    project(":${target.name}").buildFileName = "../../${target.platform}/build.gradle"
 }

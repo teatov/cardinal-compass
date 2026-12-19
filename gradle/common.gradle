@@ -1,4 +1,9 @@
-def (platformName, mcVersion) = project.name.split('-', 2) as List
+def target = gradle.targets[project.name]
+def platformName = target.platform
+def mcVersion = target.mc
+def mcVersions = target.versions
+def mcMax = mcVersions.last()
+def mcLabel = mcVersions.size() == 1 ? mcVersion : "$mcVersion-$mcMax".toString()
 
 def versionProps = gradle.versions[mcVersion]
 versionProps.each {
@@ -6,12 +11,7 @@ versionProps.each {
 }
 ext.mc = mcVersion
 
-def javaVersion =
-    mcVersion ==~ /1\.20(\.[1-4])?/
-    ? 17
-    : mcVersion.startsWith('1.')
-        ? 21
-        : 25
+def javaVersion = target.java
 
 def compatDirs = []
 [['common', 'compat'], [platformName, "${platformName}_compat".toString()]].each {
@@ -29,8 +29,8 @@ def compatDirs = []
 apply plugin: 'java'
 
 group = mod_group
-version = mod_version
-base.archivesName = "$mod_id-$platformName-$mcVersion"
+version = "$mod_version+$platformName-$mcLabel".toString()
+base.archivesName = mod_id
 java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 
 sourceSets.main {
@@ -60,6 +60,9 @@ def placeholders = [
     mod_sources_url: mod_sources_url,
     mod_issues_url: mod_issues_url,
     mc_version: mcVersion,
+    mc_version_max: mcMax,
+    mc_range_fabric: (mcVersions.size() == 1 ? mcVersion : ">=$mcVersion <=$mcMax").toString(),
+    mc_range_maven: (mcVersions.size() == 1 ? "[$mcVersion]" : "[$mcVersion,$mcMax]").toString(),
     java_version: javaVersion,
     neo_version: versionProps.neo_version,
     pack_format: versionProps.pack_format,

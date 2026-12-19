@@ -23,6 +23,6 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${mc_version}]"
+versionRange = "${mc_range_maven}"
 ordering = "NONE"
 side = "BOTH"

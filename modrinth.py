@@ -2,7 +2,7 @@
 """Upload the jars from build/libs to Modrinth,
 one version per (platform, Minecraft version).
 
-Targets come from versions.json, mod_id/mod_name/mod_version
+Targets come from targets.json, mod_id/mod_name/mod_version
 from gradle.properties, everything else from modrinth.json.
 MODRINTH_TOKEN comes from the environment or .env.
 
@@ -12,16 +12,24 @@ MODRINTH_TOKEN comes from the environment or .env.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import NoReturn, cast
 
 import requests
 
 ROOT = Path(__file__).resolve().parent
+VERSIONS = ROOT / "versions.json"
+TARGETS = ROOT / "targets.json"
+CONFIG = ROOT / "modrinth.json"
+PROPERTIES = ROOT / "gradle.properties"
+ENV = ROOT / ".env"
+LIBS = ROOT / "build" / "libs"
 API = "https://api.modrinth.com/v2"
 ENVIRONMENTS = {
     "both": "client_and_server",
@@ -73,6 +81,30 @@ def read_pairs(path: Path) -> dict[str, str]:
     return pairs
 
 
+@dataclass
+class Target:
+    name: str
+    platform: str
+    versions: list[str]
+    label: str
+
+
+def load_targets(versions_text: str) -> list[Target]:
+    data = obj(load_json(TARGETS))
+    digest = hashlib.sha256(versions_text.replace("\r\n", "\n").encode("utf-8"))
+    if data.get("source_sha256") != digest.hexdigest():
+        fail("targets.json is out of date with versions.json, run ./targets.py")
+    return [
+        Target(
+            text(t["name"]),
+            text(t["platform"]),
+            [text(v) for v in items(t["versions"])],
+            text(t["label"]),
+        )
+        for t in map(obj, items(data["targets"]))
+    ]
+
+
 def per_platform(cfg: JsonObj, key: str, platform: str) -> list[object]:
     raw = cfg.get(key)
     if isinstance(raw, dict):
@@ -90,17 +122,16 @@ def main() -> None:
     only = cast(list[str], args.only)
     skip = cast(list[str], args.skip)
 
-    versions = obj(load_json(ROOT / "versions.json"))
-    config = obj(load_json(ROOT / "modrinth.json"))
-    props = read_pairs(ROOT / "gradle.properties")
+    versions_text = VERSIONS.read_text(encoding="utf-8")
+    versions = obj(cast(object, json.loads(versions_text)))
+    config = obj(load_json(CONFIG))
+    props = read_pairs(PROPERTIES)
     mod_id, mod_name, mod_version = (
         props["mod_id"],
         props["mod_name"],
         props["mod_version"],
     )
-    token = os.environ.get("MODRINTH_TOKEN") or read_pairs(ROOT / ".env").get(
-        "MODRINTH_TOKEN"
-    )
+    token = os.environ.get("MODRINTH_TOKEN") or read_pairs(ENV).get("MODRINTH_TOKEN")
     if not token:
         fail("set MODRINTH_TOKEN in the environment or in .env")
 
@@ -134,26 +165,22 @@ def main() -> None:
         text(obj(v).get("version_number")) for v in items(cast(object, response.json()))
     }
 
-    def key(mc: str) -> list[int]:
-        return [int(part) if part.isdigit() else 0 for part in mc.split(".")]
-
-    targets = [
-        (platform, mc)
-        for mc in sorted(versions, key=key)
-        if "compat" in obj(versions[mc])
-        for platform in map(text, items(obj(versions[mc]).get("platforms", [])))
-    ]
-    names = {f"{p}-{mc}" for p, mc in targets}
+    targets = load_targets(versions_text)
+    names = {t.name for t in targets}
     for name in only + skip:
         if name not in names:
             fail(f"unknown target '{name}'. Targets: {', '.join(sorted(names))}")
 
-    def upload(platform: str, mc: str) -> bool:
-        target = f"{platform}-{mc}"
+    def upload(group: Target) -> bool:
+        platform, mc = (
+            group.platform,
+            group.versions[0],
+        )
+        target = group.name
 
         cfg = {k: v for k, v in config.items() if k != "overrides"}
         overrides = obj(config.get("overrides", {}))
-        for override in (platform, mc, target):
+        for override in (platform, *group.versions, target):
             cfg.update(obj(overrides.get(override, {})))
 
         variables = {
@@ -163,7 +190,7 @@ def main() -> None:
             "platform_label": {"fabric": "Fabric", "neoforge": "NeoForge"}.get(
                 platform, platform
             ),
-            "mc": mc,
+            "mc": group.label,
         }
         version_number = text(
             cfg.get("version_number_template", "{mod_version}+{platform}-{mc}")
@@ -171,7 +198,7 @@ def main() -> None:
         if version_number in existing:
             print(f"[skip] {target}: {version_number} already exists")
             return False
-        jar = ROOT / "build" / "libs" / f"{mod_id}-{platform}-{mc}-{mod_version}.jar"
+        jar = LIBS / f"{mod_id}-{mod_version}+{platform}-{group.label}.jar"
         if not jar.is_file():
             print(f"[skip] {target}: {jar} not found")
             return False
@@ -182,6 +209,7 @@ def main() -> None:
             pinned = None
             if "version_from" in dep:
                 number = text(obj(versions[mc]).get(text(dep["version_from"])))
+
                 pinned = version_id(dep_slug, number) or version_id(
                     dep_slug, f"{number}+{mc}"
                 )
@@ -208,7 +236,7 @@ def main() -> None:
             "version_number": version_number,
             "changelog": text(cfg.get("changelog", "")),
             "dependencies": dependencies,
-            "game_versions": [mc],
+            "game_versions": group.versions,
             "version_type": text(cfg.get("version_type", "release")),
             "loaders": list(map(text, per_platform(cfg, "loaders", platform)))
             or [platform],
@@ -237,12 +265,12 @@ def main() -> None:
     uploaded: list[str] = []
     skipped: list[str] = []
     failed: list[str] = []
-    for platform, mc in targets:
-        target = f"{platform}-{mc}"
+    for group in targets:
+        target = group.name
         if (only and target not in only) or target in skip:
             continue
         try:
-            if upload(platform, mc):
+            if upload(group):
                 uploaded.append(target)
                 time.sleep(1)
             else:

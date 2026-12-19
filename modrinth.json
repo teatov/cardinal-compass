@@ -10,8 +10,7 @@
     "fabric": [
       {
         "project": "fabric-api",
-        "type": "required",
-        "version_from": "fabric_api_version"
+        "type": "required"
       }
     ]
   },
